@@ -1,0 +1,60 @@
+﻿@model List<CRUDMVC.Models.Employee>
+
+@{
+    WebGrid grid = new WebGrid(Model);
+}
+
+<h2>Employee CRUD</h2>
+
+<form method="post" action="/Employee/Save">
+
+    <input type="hidden" name="Id" id="Id" />
+
+    <label>Name</label>
+    <input type="text" name="Name" id="Name" />
+    <br /><br />
+
+    <label>Email</label>
+    <input type="text" name="Email" id="Email" />
+    <br /><br />
+
+    <label>Salary</label>
+    <input type="text" name="Salary" id="Salary" />
+    <br /><br />
+
+    <input type="submit" value="Save" />
+
+</form>
+
+<br />
+
+@grid.GetHtml(tableStyle: "table",
+        columns: new[]
+        {
+            grid.Column("Id"),
+            grid.Column("Name"),
+            grid.Column("Email"),
+            grid.Column("Salary"),
+
+            grid.Column("Edit", format:@<text>
+        <button type="button"
+                onclick="editData('@item.Id','@item.Name','@item.Email','@item.Salary')">
+            Edit
+        </button>
+            </text>),
+
+     grid.Column("Delete", format:@<text>
+                <a href="/Employee/Delete/@item.Id">Delete</a>
+    </text>)
+    }
+    )
+
+
+<script>
+    function editData(id, name, email, salary) {
+        document.getElementById("Id").value = id;
+        document.getElementById("Name").value = name;
+        document.getElementById("Email").value = email;
+        document.getElementById("Salary").value = salary;
+    }
+</script>
